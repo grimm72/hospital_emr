@@ -1,0 +1,89 @@
+:root{--primary:#0d6efd;--bg:#f4f7fb;--card:#fff;--text:#1f2a37;--muted:#6b7280;--ok:#16a34a;--warn:#d97706;--danger:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#0b3d91;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:20px}
+nav{background:#fff;display:flex;gap:4px;padding:0 16px;border-bottom:1px solid #e5e7eb;overflow-x:auto}
+nav button{border:none;background:none;padding:14px 16px;cursor:pointer;color:var(--muted);font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+main{padding:24px;max-width:1200px;margin:auto}
+.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--card);border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
+.stat h2{margin:0;font-size:28px}.stat p{margin:4px 0 0;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:14px}
+th{background:#f9fafb;color:var(--muted);font-weight:600}
+input,select,textarea{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:6px;font:inherit;margin-bottom:10px;background:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+button.btn{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:14px}
+button.btn:hover{opacity:.9}
+button.small{padding:4px 10px;font-size:12px;background:#e5e7eb;color:var(--text)}
+.badge{padding:3px 8px;border-radius:999px;font-size:12px;color:#fff;white-space:nowrap}
+.b-ok{background:var(--ok)}.b-warn{background:var(--warn)}.b-danger{background:var(--danger)}.b-info{background:var(--primary)}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.toolbar input{margin:0;max-width:300px}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:10px;padding:22px;width:100%;max-width:620px;max-height:90vh;overflow:auto}
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:10px}
+.vitals div{background:#f9fafb;padding:10px;border-radius:6px;font-size:13px;color:var(--muted)}
+.vitals strong{display:block;font-size:18px;color:var(--text)}
+.note{background:#f9fafb;border-radius:6px;padding:10px;margin:6px 0}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+h3{margin:18px 0 8px;font-size:16px}
+@media(max-width:700px){main{padding:14px}header h1{font-size:17px}}
+
+/* ================= Theme variables ================= */
+:root{--surface:#ffffff;--border:#e5e7eb}
+html[data-theme="dark"]{
+  --bg:#0b1220;--card:#162033;--surface:#162033;--text:#e5e7eb;--muted:#9ca3af;
+  --primary:#4f9dff;--ok:#22c55e;--warn:#f59e0b;--danger:#f87171;--border:#2b3a52;
+}
+html[data-theme="dark"] header{background:#0a1f44}
+body{transition:background .4s,color .4s}
+nav,.table-wrap,table,.modal .box{background:var(--surface)}
+th{background:var(--bg)}
+th,td{border-bottom:1px solid var(--border)}
+nav{border-bottom:1px solid var(--border)}
+input,select,textarea{background:var(--surface);color:var(--text);border-color:var(--border)}
+.vitals div,.note{background:var(--bg)}
+.modal .box{color:var(--text)}
+
+/* ================= Background & layout layers ================= */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,nav,main{position:relative;z-index:1}
+
+/* ================= Header controls ================= */
+.hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:14px}
+.icon-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+#userBadge{font-weight:600}
+
+/* ================= Login screen ================= */
+#login{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,61,145,.25);backdrop-filter:blur(3px)}
+body.locked #login{display:flex}
+body.locked header,body.locked nav,body.locked main{display:none}
+.login-card{background:var(--card);color:var(--text);width:100%;max-width:360px;padding:28px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login-card h2{margin:0 0 4px;color:var(--primary)}
+.sub{color:var(--muted);margin:0 0 18px}
+.login-card label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.login-card input{margin-bottom:14px}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-bottom:8px}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}
+.btn.wide{width:100%;padding:11px}
+
+/* ================= Create account form ================= */
+.hidden{display:none !important}
+.login-card a{color:var(--primary);font-weight:600;text-decoration:none}
+.login-card a:hover{text-decoration:underline}
+
+/* ================= Dark mode: small buttons (Cancel, View, etc.) ================= */
+html[data-theme="dark"] button.small{background:#2b3a52;color:#e5e7eb;border:1px solid #3b4d6b}
+html[data-theme="dark"] button.small:hover{background:#34475f}
+
+/* ================= Danger buttons (delete) ================= */
+button.small.danger{background:#dc2626;color:#fff}
+button.small.danger:hover{background:#b91c1c}

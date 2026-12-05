@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediCare EMR</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="login">
+  <form class="login-card" id="authForm" onsubmit="return submitAuth(event)">
+    <h2>🏥 MediCare EMR</h2>
+    <p class="sub" id="authSub">Sign in to continue</p>
+
+    <div id="signupFields" class="hidden">
+      <label>Full name<input id="regName" autocomplete="name"></label>
+    </div>
+
+    <label>Username<input id="loginUser" autocomplete="username" required></label>
+    <label>Password<input id="loginPass" type="password" autocomplete="current-password" required></label>
+    <p class="hint hidden" id="pwHint">At least 7 characters, with 1 capital letter, 1 small letter and 1 symbol</p>
+    <div id="confirmField" class="hidden">
+      <label>Confirm password<input id="regConfirm" type="password" autocomplete="new-password"></label>
+    </div>
+
+    <div id="loginErr" class="err"></div>
+    <button class="btn wide" id="authBtn" type="submit">Sign in</button>
+    <p class="hint" id="newHere">New here? <a href="#" id="toggleAuth" onclick="toggleAuthMode(event)">Create an account</a></p>
+  </form>
+</div>
+
+<header>
+  <h1>🏥 MediCare EMR</h1>
+  <div class="hdr-right">
+    <span id="clock"></span>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch to dark mode">🌙</button>
+    <span id="userBadge"></span>
+    <button class="icon-btn" onclick="signOut()">Sign out</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="patients">Patients</button>
+  <button data-tab="appointments">Appointments</button>
+  <button data-tab="meds">Prescriptions</button>
+  <button data-tab="labs">Lab Results</button>
+  <button data-tab="admin" class="hidden">Staff Admin</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="tab active">
+  <div class="grid" id="stats"></div>
+  <div class="card"><h3 style="margin-top:0">Today's Appointments</h3><div id="todayList"></div></div>
+</section>
+
+<!-- PATIENTS -->
+<section id="patients" class="tab">
+  <div class="toolbar">
+    <input id="pSearch" placeholder="Search by name or phone..." oninput="renderPatients()">
+    <button class="btn" onclick="toggleEl('addPatientCard')">+ New Patient</button>
+  </div>
+  <div class="card" id="addPatientCard" style="display:none">
+    <h3 style="margin-top:0">Register Patient</h3>
+    <div class="form-grid">
+      <input id="pName" placeholder="Full name *">
+      <input id="pDob" type="date">
+      <select id="pGender"><option>Female</option><option>Male</option><option>Other</option></select>
+      <input id="pPhone" placeholder="Phone">
+      <select id="pBlood"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+      <input id="pAllergies" placeholder="Allergies">
+      <input id="pConditions" placeholder="Existing conditions">
+    </div>
+    <div class="actions"><button class="btn small" onclick="toggleEl('addPatientCard')">Cancel</button><button class="btn" onclick="savePatient()">Save Patient</button></div>
+  </div>
+  <div class="table-wrap"><div id="pTable"></div></div>
+</section>
+
+<!-- APPOINTMENTS -->
+<section id="appointments" class="tab">
+  <div class="toolbar">
+    <h3 style="margin:0">Schedule</h3>
+    <button class="btn" onclick="toggleEl('addApptCard')">+ New Appointment</button>
+  </div>
+  <div class="card" id="addApptCard" style="display:none">
+    <div class="form-grid">
+      <select id="aPatient"></select>
+      <input id="aDate" type="date">
+      <input id="aTime" type="time" value="09:00">
+      <select id="aDoctor"></select>
+      <input id="aReason" placeholder="Reason for visit">
+    </div>
+    <div class="actions"><button class="btn small" onclick="toggleEl('addApptCard')">Cancel</button><button class="btn" onclick="addAppt()">Book</button></div>
+  </div>
+  <div class="table-wrap"><div id="apptTable"></div></div>
+</section>
+
+<!-- PRESCRIPTIONS -->
+<section id="meds" class="tab">
+  <div class="toolbar">
+    <h3 style="margin:0">Prescriptions</h3>
+    <button class="btn" onclick="toggleEl('addMedCard')">+ New Prescription</button>
+  </div>
+  <div class="card" id="addMedCard" style="display:none">
+    <div class="form-grid">
+      <select id="mPatient"></select>
+      <input id="mName" placeholder="Medication *">
+      <input id="mDose" placeholder="Dose (e.g. 500 mg)">
+      <select id="mFreq"><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>As needed</option></select>
+    </div>
+    <div class="actions"><button class="btn small" onclick="toggleEl('addMedCard')">Cancel</button><button class="btn" onclick="addMed()">Prescribe</button></div>
+  </div>
+  <div class="table-wrap"><div id="medTable"></div></div>
+</section>
+
+<!-- LABS -->
+<section id="labs" class="tab">
+  <div class="toolbar">
+    <h3 style="margin:0">Lab Results</h3>
+    <button class="btn" onclick="toggleEl('addLabCard')">+ Add Result</button>
+  </div>
+  <div class="card" id="addLabCard" style="display:none">
+    <div class="form-grid">
+      <select id="lPatient"></select>
+      <input id="lTest" placeholder="Test name *">
+      <input id="lResult" placeholder="Result value">
+      <input id="lUnit" placeholder="Unit (e.g. mg/dL)">
+      <input id="lRange" placeholder="Reference range">
+      <select id="lFlag"><option>Normal</option><option>High</option><option>Low</option><option>Pending</option></select>
+    </div>
+    <div class="actions"><button class="btn small" onclick="toggleEl('addLabCard')">Cancel</button><button class="btn" onclick="addLab()">Save Result</button></div>
+  </div>
+  <div class="table-wrap"><div id="labTable"></div></div>
+</section>
+
+<!-- STAFF ADMIN (administrators only) -->
+<section id="admin" class="tab">
+  <div class="toolbar">
+    <h3 style="margin:0">Staff accounts</h3>
+    <button class="btn" onclick="toggleEl('addStaffCard')">+ New Staff Account</button>
+  </div>
+  <div class="card" id="addStaffCard" style="display:none">
+    <div class="form-grid">
+      <input id="sName" placeholder="Full name *">
+      <input id="sUser" placeholder="Username *">
+      <input id="sPass" type="password" placeholder="Temporary password *">
+      <select id="sRole"><option>Doctor</option><option>Nurse</option><option>Administrator</option></select>
+      <select id="sWard">
+        <option>Emergency</option><option>ICU</option><option>Maternity</option><option>Pediatrics</option>
+        <option>Surgery</option><option>General Ward</option><option>Outpatient</option>
+      </select>
+    </div>
+    <p class="hint" style="text-align:left;margin:0 0 10px">Password: 7+ characters with 1 capital letter, 1 small letter and 1 symbol. Ward is not used for administrators.</p>
+    <div class="actions"><button class="btn small" onclick="toggleEl('addStaffCard')">Cancel</button><button class="btn" onclick="addStaff()">Create account</button></div>
+  </div>
+  <div class="table-wrap"><div id="staffTable"></div></div>
+</section>
+
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBody"></div></div>
+
+<script src="js/background.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
